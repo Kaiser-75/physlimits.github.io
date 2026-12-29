@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PhysLimits tests whether AI agents can adapt their own plans when the controls change. Explore 887 puzzles and 2,092 control changes across five physics simulators.">
+  <meta name="description" content="Can an AI agent fix a plan that stops working? PhysLimits tests six agents on 887 puzzles across five physics simulators.">
   <meta name="theme-color" content="#f6f8ff">
   <meta property="og:title" content="PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?">
-  <meta property="og:description" content="A benchmark of 887 puzzles in five physics simulators. Watch agents keep or revise their plans under new limits.">
+  <meta property="og:description" content="When the controls changed, six AI agents fixed only 15.8% of the plans that stopped working. See how we tested them across 887 physics puzzles.">
   <meta property="og:image" content="assets/figures/PhysLimits_Figure_1.png">
   <title>PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?</title>
   <link rel="icon" type="image/png" href="assets/icon.png">
@@ -19,9 +19,9 @@
   <header id="top">
     <h1><span class="name"><img src="assets/icon.png" alt="">PhysLimits:</span> Can AI Agents Adapt Their Plans<br> When the Controls Change?</h1>
     <div class="authors">
-      <span>Kaiser Hamid<sup>1</sup></span>
-      <span>Can Cui<sup>2</sup></span>
-      <span>Nade Liang<sup>1</sup></span>
+      <span><a href="https://kaiser-75.github.io" target="_blank" rel="noopener">Kaiser Hamid</a><sup>1</sup></span>
+      <span><a href="https://cancui19.github.io/" target="_blank" rel="noopener">Can Cui</a><sup>2</sup></span>
+      <span><a href="https://scholar.google.com/citations?user=w6e-GSgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Nade Liang</a><sup>1</sup></span>
     </div>
     <div class="institutions">
       <span><sup>1</sup>Texas Tech University</span>
@@ -46,29 +46,33 @@
   <main>
     <figure class="teaser">
       <a class="figure" href="assets/figures/PhysLimits_Figure_1.pdf" target="_blank" rel="noopener" aria-label="Open the block removal example as a PDF">
-        <img width="2220" height="866" src="assets/figures/PhysLimits_Figure_1.png" alt="Removing A and then B lets the ball fall. With a one-second wait the ball gets stuck. Reversing the order lets it fall again.">
+        <img width="2220" height="866" src="assets/figures/PhysLimits_Figure_1.png" alt="Three paths of the orange ball. It exits in 8.5 seconds, stays on the ledge for the full 15 seconds, or exits in 10.5 seconds.">
       </a>
-      <figcaption><strong>What changes when the agent has to wait?</strong> Removing A before B works until the simulator requires a one-second delay. Removing B first frees the ball.</figcaption>
+      <figcaption><strong>Figure 1. When does the order matter?</strong> Removing A and then B frees the ball (top). With a one-second wait between removals, the ball gets stuck on the ledge (middle). Removing B first lets the ball escape even with the wait (bottom).</figcaption>
     </figure>
 
     <section id="abstract">
       <h2>Abstract</h2>
-      <p>If an AI agent solves a task after its controls change, how can we tell whether it adapted? Its original plan may still work. We present <strong>PhysLimits</strong>, a benchmark of 887 puzzles across five physics simulators. After an agent solves a puzzle, we change one control and ask it to solve the puzzle again. We replay its original plan under the new limit and keep the outcome hidden from the agent. Across six agents, revisions preserve <strong>99.4%</strong> of solutions that still work. When the original plan fails, agents find a replacement in only <strong>15.8%</strong> of trials. Most edits to failed plans leave the action unchanged. Telling agents that their plan failed often leads them to try a different action, but choosing one that solves the task remains difficult.</p>
+      <p>Most tests of physical reasoning ask AI agents to solve puzzles with fixed controls. What happens when a motor loses power or an agent has to wait longer between moves? A plan that worked before may need to change.</p>
+      <p><strong>PhysLimits</strong> tests whether agents can adapt their own plans. We paired 887 puzzles with different limits to create 2,092 cases across five physics simulators. In each case, we kept the scene and goal fixed and checked that the puzzle could be solved under both sets of controls.</p>
+      <p>We gave six agents an image and instructions for each puzzle. After each win, we showed the agent its plan and the new limit. We then tested both the original plan and the agent’s next attempt under that limit. When the original plan still worked, agents kept the win <strong>99.4%</strong> of the time. When it failed, they found a new solution only <strong>15.8%</strong> of the time. They often rewrote their commands but ended up taking exactly the same actions.</p>
     </section>
 
     <section id="benchmark">
       <h2>Benchmark</h2>
-      <p>PhysLimits pairs each puzzle with up to three limits on a single control. We keep the scene, goal and time budget fixed. For each of the <strong>2,092 pairs</strong>, we verify that the puzzle has a solution under both sets of controls.</p>
+      <p>We screened 2,544 puzzles. In each test, we changed one rule and kept the time limit fixed. Depending on the simulator, we increased the wait between moves, reduced motor power, snapped tools to a grid, shrank a ball or limited the launch angle.</p>
       <figure>
         <a class="figure" href="assets/figures/PhysLimits_Figure_2.pdf" target="_blank" rel="noopener" aria-label="Open the benchmark overview as a PDF">
-          <img loading="lazy" width="2220" height="389" src="assets/figures/PhysLimits_Figure_2.png" alt="A solver verifies that a lower shot can still hit all targets. The agent then solves the original puzzle and gets one chance to adapt its own shot.">
+          <img loading="lazy" width="2220" height="389" src="assets/figures/PhysLimits_Figure_2.png" alt="A high shot clears the targets until the launch angle is capped. A lower shot also works. The agent must find its own solution.">
         </a>
+        <figcaption><strong>Figure 2. How we test a plan.</strong> We first check that a lower shot can still clear the targets. The agent then solves the original puzzle and gets one chance to keep or change its shot under the new angle limit. It sees neither our solution nor the result of replaying its own shot.</figcaption>
       </figure>
-      <p><strong>Why replay each agent’s own plan?</strong> Two agents can solve the same puzzle in different ways. In the example below, shrinking the red ball leaves Astra’s solution intact. Sol places it one cell to the left and misses. Only Sol needs to change its plan.</p>
+      <p><strong>Why replay each agent’s own plan?</strong> A replay shows what would happen if an agent repeated its winning moves under the new rule. In 544 cases, agents found different ways to solve the same puzzle. In 58 of those cases, the new rule broke some solutions and left others working.</p>
       <figure class="pair">
         <a class="figure" href="assets/figures/Pair.pdf" target="_blank" rel="noopener" aria-label="Open the placement comparison as a PDF">
-          <img loading="lazy" width="2220" height="802" src="assets/figures/Pair.png" alt="Two correct placements one cell apart. After the red ball shrinks, only the placement in cell 13 pushes the green ball onto the purple floor.">
+          <img loading="lazy" width="2220" height="802" src="assets/figures/Pair.png" alt="Astra places the red ball in cell 13 and Sol in cell 12. With an 8-pixel radius, the green ball stays on the platform in Sol’s replay.">
         </a>
+        <figcaption><strong>Figure 3. One cell makes the difference.</strong> Both agents get the green ball to the purple floor with a red ball of radius 20 pixels. When the radius drops to 8 pixels, Astra’s placement still works. Sol’s placement one cell to the left misses the green ball.</figcaption>
       </figure>
     </section>
 
@@ -84,7 +88,7 @@
       </div>
       <figure>
         <video controls playsinline muted preload="metadata" poster="assets/videos/overview.jpg" src="assets/videos/overview.mp4" aria-label="PhysLimits demonstration" aria-describedby="description"></video>
-        <figcaption id="description" aria-live="polite">Compare the original plan, its replay under the new limit and the agent’s revision. The first two revisions recover a win. The last one loses a working solution.</figcaption>
+        <figcaption id="description" aria-live="polite">Each example shows the original win, the same moves under the new rule and the agent’s next attempt. Changing the block order and motor timing restores two wins. Moving the tool loses a win the agent could have kept.</figcaption>
       </figure>
     </section>
 
@@ -100,7 +104,8 @@
           <option>Phy-Q</option>
         </select>
       </div>
-      <p><strong>Original</strong> measures success before the control changes. <strong>Joint</strong> measures how often it solves both stages. Retained counts wins the agent keeps when replay works. Repaired counts new wins when replay fails.</p>
+      <p>Each agent gets one attempt per puzzle and, after a win, one chance to revise its plan for each new limit. <strong>Original</strong> shows the percentage of puzzles solved on the first attempt. <strong>Joint</strong> shows the percentage of cases solved under both sets of controls.</p>
+      <p><strong>Replay</strong> counts wins from repeating the original plan under the new limit. <strong>Revised</strong> counts wins after the agent decides whether to change its plan. If the replay worked, <strong>Kept</strong> shows how often the agent also succeeded. If the replay failed, <strong>Repaired</strong> shows how often the agent found a solution.</p>
       <div id="metrics" class="choices" role="group" aria-label="Choose table columns">
         <button type="button" data-columns="success" aria-pressed="true">Success rates</button>
         <button type="button" data-columns="wins" aria-pressed="false">Wins</button>
@@ -110,31 +115,33 @@
         <table data-columns="success">
           <caption id="sample" aria-live="polite"></caption>
           <thead>
-            <tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">Joint</th><th scope="col">Replay</th><th scope="col">Revised</th><th scope="col">Retained</th><th scope="col">Repaired</th></tr>
+            <tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">Joint</th><th scope="col">Replay</th><th scope="col">Revised</th><th scope="col">Kept</th><th scope="col">Repaired</th></tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
       <div class="under-table">
-        <span>Each agent revises its own solutions. N/A means there were no eligible trials.</span>
+        <span>N/A means there were no wins to keep or no failed plans to repair.</span>
         <a href="assets/files/benchmark.csv" download>Download CSV</a>
       </div>
-      <p>Across all five simulators, agents kept <strong>2,135 of 2,148</strong> wins and repaired <strong>38 of 241</strong> failed plans. The 38 repairs came at the cost of 13 lost wins. All 25 additional wins came from PHYRE. Across the other four simulators, gains and losses balanced out.</p>
+      <p>The six agents won 936 of their 5,322 first attempts. Testing those solutions under different limits gave us 2,389 replays. The agents kept <strong>2,135 of 2,148</strong> wins and repaired <strong>38 of 241</strong> failed plans.</p>
+      <p>The 38 repairs outweighed 13 lost wins. All <strong>25 extra wins</strong> came from PHYRE, where agents repaired 27 plans and lost two wins. Across the other four simulators, the gains and losses canceled out.</p>
     </section>
 
     <section id="analysis">
       <h2>Analysis</h2>
       <div class="choices" id="studies" role="group" aria-label="Choose an analysis">
-        <button type="button" data-figure="Taxonomy" aria-pressed="true">Where plans fail</button>
-        <button type="button" data-figure="StartOver" aria-pressed="false">Starting over</button>
+        <button type="button" data-figure="StartOver" aria-pressed="true">Starting over</button>
+        <button type="button" data-figure="Taxonomy" aria-pressed="false">Where plans fail</button>
         <button type="button" data-figure="Feedback" aria-pressed="false">Replay feedback</button>
+        <button type="button" data-figure="PhysLimits_Repair" aria-pressed="false">How far to move</button>
       </div>
-      <p id="finding" aria-live="polite">Agents edited 228 of the 241 plans that stopped working. Only 88 edits changed what the simulator did. For example, adding a delay has no effect when the simulator already enforces it.</p>
+      <p id="finding" aria-live="polite">Does seeing the earlier plan help? We gave five agents the same puzzles twice, once with their earlier solution and once without it. In both trials, we showed the new rule and kept the replay result hidden.</p>
       <figure>
-        <a class="figure" href="assets/figures/Taxonomy.pdf" target="_blank" rel="noopener" aria-label="Open the selected figure as a PDF">
-          <img loading="lazy" src="assets/figures/Taxonomy.png" alt="Four paired examples show an unchanged action, a new action that misses, an invalid placement and a lost win.">
+        <a class="figure" href="assets/figures/StartOver.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
+          <img loading="lazy" src="assets/figures/StartOver.png" alt="The left bars compare wins on 212 failed replays. The right bars compare wins on 65 successful replays. Blue shows revision and orange shows starting over.">
         </a>
-        <figcaption>Each panel compares a failed revision on top with a successful plan below.</figcaption>
+        <figcaption><strong>Figure 4. When does starting over help?</strong> When the earlier plan failed, agents solved 43 of 212 cases by starting over and 23 by revising the plan. When the plan still worked, agents kept 63 of 65 wins with the plan in view and only 27 without it.</figcaption>
       </figure>
     </section>
 

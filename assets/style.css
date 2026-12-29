@@ -84,6 +84,9 @@ h1 {
   margin-top: 23px;
 }
 
+.authors span { white-space: nowrap; }
+.authors a { text-decoration: underline 1px #2855b25c; }
+.authors a:hover, .authors a:focus-visible { text-decoration-color: currentColor; }
 .institutions { gap: 0 21px; font-size: 17px; }
 sup { font-size: .63em; margin: 0 .13em; line-height: 0; }
 nav { margin-top: 25px; gap: 10px; }
@@ -119,6 +122,7 @@ svg {
 
 main { width: min(940px, 91%); margin: 0 auto; }
 section { margin: 60px auto 0; scroll-margin-top: 24px; }
+p + p { margin-top: 1em; }
 h2 {
   line-height: 1.2;
   letter-spacing: -.032em;
