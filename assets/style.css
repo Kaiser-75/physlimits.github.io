@@ -105,7 +105,8 @@ nav a {
   transition: background .15s, transform .15s;
 }
 
-nav a:hover { background: var(--blue); transform: translateY(-2px); }
+nav a[href="#"] { cursor: default; }
+nav a:not([href="#"]):hover { background: var(--blue); transform: translateY(-2px); }
 svg {
   width: 1.15em;
   height: 1.15em;

@@ -1,3 +1,10 @@
+const pendingLink = document.querySelector('nav a[href="#"]')
+if (pendingLink) {
+  pendingLink.title = "arXiv link coming soon"
+  pendingLink.setAttribute("aria-disabled", "true")
+  pendingLink.addEventListener("click", event => event.preventDefault())
+}
+
 const clips = {
   overview: "Compare the original plan, its replay under the new limit and the agent’s revision. The first two revisions recover a win. The last one loses a working solution.",
   "01_order": "I-PHYRE adds a delay between removals. Neon keeps the same order and the ball gets stuck. Sol removes block 2 first and the ball falls.",
