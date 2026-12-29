@@ -16,22 +16,22 @@ const clips = {
 
 const studies = {
   Taxonomy: {
-    text: "Agents edited 228 of the 241 plans that stopped working. Only 88 edits led to a different move the simulator allowed. For example, adding a two-second wait changes nothing if the simulator already makes the agent wait that long.",
+    text: "Agents edited 228 of the 241 plans that stopped working. Of those edits, 138 repeated the same moves, 88 produced different moves and two broke the rules.",
     alt: "Four pairs of scenes show a ball stuck on a ledge, a bar tipping away from a wall, a tool overlapping a wall and two balls missing a goal. The lower row shows successful moves.",
     title: "Figure 5. Four ways a revision can fail.",
     caption: "Compare each failed attempt above with the solution below. From left to right, the agent repeats the same moves, tips the bar the wrong way, places a tool inside a wall or changes a plan that would have worked."
   },
   Feedback: {
-    text: "In a separate experiment, we tested the same 241 failed plans again. Agents fixed 26 without seeing the replay result, 40 when asked to check the new rule and 60 when told the result. They received no hints about what to change.",
+    text: "We told agents only whether their plan won, missed or broke a rule. They got no hint about what to change. Simply asking them to check the new rule led to 40 fixes, compared with 60 when they saw the replay result.",
     alt: "Blue bars show results with the replay outcome hidden. Orange bars show results when agents learned the outcome. The left chart counts changes in action and the right chart counts successful repairs, both as percentages.",
     title: "Figure 6. What changes when agents know the result?",
-    caption: "Showing the result led agents to try a different move in 219 cases, up from 85. In I-PHYRE, they went from fixing none of the 30 failed plans to fixing 12. In Kinetix, they fixed just one more."
+    caption: "The left chart shows how often agents changed their moves. The right shows how often they solved the puzzle. Feedback helped agents fix 12 of 30 failures in I-PHYRE, up from zero. In Kinetix, it led to just one more fix."
   },
   PhysLimits_Repair: {
     text: "How far was the nearest solution? In 140 of the 152 PHYRE cases where the original plan failed, no allowed ball size worked at the original position. The agent had to move the ball to a different cell.",
     alt: "With the replay result shown, agents solved 40.3% of one-step cases, 12.5% of two-step cases and no cases that needed three or more steps.",
     title: "Figure 7. Larger changes were harder to find.",
-    caption: "One step means moving the ball one cell horizontally or vertically, or changing its radius by four pixels. After seeing the replay result, agents solved 40% of cases that needed just one step. They tried a different placement in 51 of the 53 cases that needed at least three steps but solved none."
+    caption: "One step means moving the ball one cell horizontally or vertically, or changing its radius by four pixels. With feedback, agents solved 40.3% of one-step cases and 12.5% of two-step cases. At three steps or more, 49 of the 51 changes were too small to work, even in the best direction."
   }
 }
 

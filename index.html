@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Can an AI agent fix a plan that stops working? PhysLimits tests six agents on 887 puzzles across five physics simulators.">
+  <meta name="description" content="PhysLimits replays each agent’s winning plan when the controls change. Six agents kept 99.4% of working plans but fixed only 15.8% of failed plans.">
   <meta name="theme-color" content="#f6f8ff">
   <meta property="og:title" content="PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?">
   <meta property="og:description" content="When the controls changed, six AI agents fixed only 15.8% of the plans that stopped working. See how we tested them across 887 physics puzzles.">
@@ -48,8 +48,38 @@
       <a class="figure" href="assets/figures/PhysLimits_Figure_1.pdf" target="_blank" rel="noopener" aria-label="Open the block removal example as a PDF">
         <img width="2220" height="866" src="assets/figures/PhysLimits_Figure_1.png" alt="Three paths of the orange ball. It exits in 8.5 seconds, stays on the ledge for the full 15 seconds, or exits in 10.5 seconds.">
       </a>
-      <figcaption><strong>Figure 1. When does the order matter?</strong> Removing A and then B frees the ball (top). With a one-second wait between removals, the ball gets stuck on the ledge (middle). Removing B first lets the ball escape even with the wait (bottom).</figcaption>
+      <figcaption><strong>Figure 1. Which block should go first?</strong> Removing A and then B half a second later frees the ball (top). A new rule requires at least a second between moves. Waiting one second leaves the ball stuck (middle). Removing B first and waiting 1.3 seconds before removing A frees it again (bottom).</figcaption>
     </figure>
+
+    <section id="findings">
+      <h2>Key findings</h2>
+      <p>In <a href="#placements">one puzzle</a>, two agents drop a ball just one grid cell apart. Both win. When the ball shrinks, only one placement still works. We saw this split in <strong>58 of 544</strong> cases with different winning plans. That’s why PhysLimits replays each agent’s own solution under the new rule.</p>
+
+      <h3>Agents kept most wins but fixed few failures</h3>
+      <p>We gave six agents one chance to keep or change each winning plan. They knew the new rule but didn’t see the replay result.</p>
+      <div class="outcomes">
+        <div>
+          <span>Kept a win</span>
+          <span class="track" aria-hidden="true"><span style="width: 99.4%"></span></span>
+          <strong>99.4%</strong>
+          <span>2,135 of 2,148</span>
+        </div>
+        <div>
+          <span>Fixed a failed plan</span>
+          <span class="track" aria-hidden="true"><span style="width: 15.8%"></span></span>
+          <strong>15.8%</strong>
+          <span>38 of 241</span>
+        </div>
+      </div>
+
+      <h3>New commands often produced the same moves</h3>
+      <p>In <strong>138 of 151</strong> cases where agents repeated a failed action, they had rewritten their commands. One agent added a two-second wait that the simulator already enforced. The ball still got stuck. Another agent reversed the order of removal and freed the ball.</p>
+
+      <h3>Agents often changed too little to succeed</h3>
+      <p>In PHYRE, we checked every allowed ball size and position to find the smallest change that could work. With feedback, agents solved <strong>40.3%</strong> of cases that needed one step and <strong>0 of 53</strong> that needed at least three. In those 53 cases, agents tried 51 new placements. <strong>49 of 51</strong> changes fell short of the nearest solution.</p>
+      <p class="step">One step means moving one cell horizontally or vertically, or changing the ball’s radius by four pixels.</p>
+      <p><a href="https://github.com/Kaiser-75/physlimits#run-your-model">Test your own model</a> to see how often it keeps a win, fixes a failed plan or repeats the same move.</p>
+    </section>
 
     <section id="abstract">
       <h2>Abstract</h2>
@@ -67,7 +97,7 @@
         </a>
         <figcaption><strong>Figure 2. How we test a plan.</strong> We first check that a lower shot can still clear the targets. The agent then solves the original puzzle and gets one chance to keep or change its shot under the new angle limit. It sees neither our solution nor the result of replaying its own shot.</figcaption>
       </figure>
-      <p><strong>Why replay each agent’s own plan?</strong> A replay shows what would happen if an agent repeated its winning moves under the new rule. In 544 cases, agents found different ways to solve the same puzzle. In 58 of those cases, the new rule broke some solutions and left others working.</p>
+      <p id="placements"><strong>Which agent needs to change its plan?</strong> Astra drops the red ball in cell 13. Sol chooses cell 12. Follow the green ball in each replay to see why the same size limit affects the two agents differently.</p>
       <figure class="pair">
         <a class="figure" href="assets/figures/Pair.pdf" target="_blank" rel="noopener" aria-label="Open the placement comparison as a PDF">
           <img loading="lazy" width="2220" height="802" src="assets/figures/Pair.png" alt="Astra places the red ball in cell 13 and Sol in cell 12. With an 8-pixel radius, the green ball stays on the platform in Sol’s replay.">
@@ -130,18 +160,20 @@
 
     <section id="analysis">
       <h2>Analysis</h2>
+      <p><strong>Starting over helped agents fix failures but cost them wins.</strong> Five agents fixed 43 of 212 failures when they started over, compared with 23 when they saw their old plan. Starting over kept only 27 of 65 wins, down from 63 with the plan in view.</p>
+      <p><strong>Feedback prompted more changes than fixes.</strong> In a separate test of the same 241 failed plans, we collected fresh answers with and without feedback. When agents learned the replay result, the number of cases where they tried a different move rose from <strong>85 to 219</strong>. Successful fixes rose from <strong>26 to 60</strong>.</p>
       <div class="choices" id="studies" role="group" aria-label="Choose an analysis">
         <button type="button" data-figure="StartOver" aria-pressed="true">Starting over</button>
         <button type="button" data-figure="Taxonomy" aria-pressed="false">Where plans fail</button>
         <button type="button" data-figure="Feedback" aria-pressed="false">Replay feedback</button>
         <button type="button" data-figure="PhysLimits_Repair" aria-pressed="false">How far to move</button>
       </div>
-      <p id="finding" aria-live="polite">Does seeing the earlier plan help? We gave five agents the same puzzles twice, once with their earlier solution and once without it. In both trials, we showed the new rule and kept the replay result hidden.</p>
+      <p id="finding" aria-live="polite">Each agent tried the same puzzles twice, once with its earlier plan and once without it. We kept the replay result hidden both times.</p>
       <figure>
         <a class="figure" href="assets/figures/StartOver.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
           <img loading="lazy" src="assets/figures/StartOver.png" alt="The left bars compare wins on 212 failed replays. The right bars compare wins on 65 successful replays. Blue shows revision and orange shows starting over.">
         </a>
-        <figcaption><strong>Figure 4. When does starting over help?</strong> When the earlier plan failed, agents solved 43 of 212 cases by starting over and 23 by revising the plan. When the plan still worked, agents kept 63 of 65 wins with the plan in view and only 27 without it.</figcaption>
+        <figcaption><strong>Figure 4. When does starting over help?</strong> Starting over (orange) helped agents find a new solution when the old plan failed (left). Seeing their earlier plan (blue) helped them keep a win when the plan still worked (right).</figcaption>
       </figure>
     </section>
 
