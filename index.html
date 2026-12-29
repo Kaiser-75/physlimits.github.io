@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PhysLimits tests whether AI agents can adapt their own plans when the controls change. Explore 887 puzzles and 2,092 control changes across five physics simulators.">
+  <meta name="theme-color" content="#f6f8ff">
+  <meta property="og:title" content="PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?">
+  <meta property="og:description" content="A benchmark of 887 puzzles in five physics simulators. Watch agents keep or revise their plans under new limits.">
+  <meta property="og:image" content="assets/figures/PhysLimits_Figure_1.png">
+  <title>PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/results.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <header id="top">
+    <h1><span class="name"><img src="assets/icon.png" alt="">PhysLimits:</span> Can AI Agents Adapt Their Plans<br> When the Controls Change?</h1>
+    <div class="authors">
+      <span>Kaiser Hamid<sup>1</sup></span>
+      <span>Can Cui<sup>2</sup></span>
+      <span>Nade Liang<sup>1</sup></span>
+    </div>
+    <div class="institutions">
+      <span><sup>1</sup>Texas Tech University</span>
+      <span><sup>2</sup>Purdue University</span>
+    </div>
+    <nav aria-label="Project resources">
+      <a href="assets/files/PhysLimits_Preprint.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h6"/></svg>
+        Paper
+      </a>
+      <a href="assets/files/PhysLimits_Code.zip" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+        Code &amp; Data
+      </a>
+      <a href="#videos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>
+        Videos
+      </a>
+      <a href="assets/files/PhysLimits_Supplement.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+        Supplement
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <figure class="teaser">
+      <a class="figure" href="assets/figures/PhysLimits_Figure_1.pdf" target="_blank" rel="noopener" aria-label="Open the block removal example as a PDF">
+        <img width="2220" height="866" src="assets/figures/PhysLimits_Figure_1.png" alt="Removing A and then B lets the ball fall. With a one-second wait the ball gets stuck. Reversing the order lets it fall again.">
+      </a>
+      <figcaption><strong>What changes when the agent has to wait?</strong> Removing A before B works until the simulator requires a one-second delay. Removing B first frees the ball.</figcaption>
+    </figure>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>If an AI agent solves a task after its controls change, how can we tell whether it adapted? Its original plan may still work. We present <strong>PhysLimits</strong>, a benchmark of 887 puzzles across five physics simulators. After an agent solves a puzzle, we change one control and ask it to solve the puzzle again. We replay its original plan under the new limit and keep the outcome hidden from the agent. Across six agents, revisions preserve <strong>99.4%</strong> of solutions that still work. When the original plan fails, agents find a replacement in only <strong>15.8%</strong> of trials. Most edits to failed plans leave the action unchanged. Telling agents that their plan failed often leads them to try a different action, but choosing one that solves the task remains difficult.</p>
+    </section>
+
+    <section id="benchmark">
+      <h2>Benchmark</h2>
+      <p>PhysLimits pairs each puzzle with up to three limits on a single control. We keep the scene, goal and time budget fixed. For each of the <strong>2,092 pairs</strong>, we verify that the puzzle has a solution under both sets of controls.</p>
+      <figure>
+        <a class="figure" href="assets/figures/PhysLimits_Figure_2.pdf" target="_blank" rel="noopener" aria-label="Open the benchmark overview as a PDF">
+          <img loading="lazy" width="2220" height="389" src="assets/figures/PhysLimits_Figure_2.png" alt="A solver verifies that a lower shot can still hit all targets. The agent then solves the original puzzle and gets one chance to adapt its own shot.">
+        </a>
+      </figure>
+      <p><strong>Why replay each agent’s own plan?</strong> Two agents can solve the same puzzle in different ways. In the example below, shrinking the red ball leaves Astra’s solution intact. Sol places it one cell to the left and misses. Only Sol needs to change its plan.</p>
+      <figure class="pair">
+        <a class="figure" href="assets/figures/Pair.pdf" target="_blank" rel="noopener" aria-label="Open the placement comparison as a PDF">
+          <img loading="lazy" width="2220" height="802" src="assets/figures/Pair.png" alt="Two correct placements one cell apart. After the red ball shrinks, only the placement in cell 13 pushes the green ball onto the purple floor.">
+        </a>
+      </figure>
+    </section>
+
+    <section id="videos">
+      <h2>Videos</h2>
+      <div class="choices" id="clips" role="group" aria-label="Choose a video">
+        <button type="button" data-clip="overview" aria-pressed="true">Overview</button>
+        <button type="button" data-clip="01_order" aria-pressed="false">I-PHYRE</button>
+        <button type="button" data-clip="07_motor" aria-pressed="false">Kinetix</button>
+        <button type="button" data-clip="04_launch" aria-pressed="false">Virtual Tools</button>
+        <button type="button" data-clip="02_bar" aria-pressed="false">PHYRE</button>
+        <button type="button" data-clip="12_launch" aria-pressed="false">Phy-Q</button>
+        <button type="button" data-clip="05_feedback" aria-pressed="false">Feedback</button>
+      </div>
+      <figure>
+        <video controls playsinline muted preload="metadata" poster="assets/videos/overview.jpg" src="assets/videos/overview.mp4" aria-label="PhysLimits demonstration" aria-describedby="description"></video>
+        <figcaption id="description" aria-live="polite">Compare the original plan, its replay under the new limit and the agent’s revision. The first two revisions recover a win. The last one loses a working solution.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results">
+      <div class="heading">
+        <h2>Results</h2>
+        <select id="dataset" aria-label="Filter results by simulator">
+          <option value="All">All simulators</option>
+          <option>I-PHYRE</option>
+          <option>Kinetix</option>
+          <option>Virtual Tools</option>
+          <option>PHYRE</option>
+          <option>Phy-Q</option>
+        </select>
+      </div>
+      <p><strong>Original</strong> measures success before the control changes. <strong>Joint</strong> measures how often it solves both stages. Retained counts wins the agent keeps when replay works. Repaired counts new wins when replay fails.</p>
+      <div id="metrics" class="choices" role="group" aria-label="Choose table columns">
+        <button type="button" data-columns="success" aria-pressed="true">Success rates</button>
+        <button type="button" data-columns="wins" aria-pressed="false">Wins</button>
+        <button type="button" data-columns="revisions" aria-pressed="false">Revisions</button>
+      </div>
+      <div class="scores">
+        <table data-columns="success">
+          <caption id="sample" aria-live="polite"></caption>
+          <thead>
+            <tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">Joint</th><th scope="col">Replay</th><th scope="col">Revised</th><th scope="col">Retained</th><th scope="col">Repaired</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="under-table">
+        <span>Each agent revises its own solutions. N/A means there were no eligible trials.</span>
+        <a href="assets/files/benchmark.csv" download>Download CSV</a>
+      </div>
+      <p>Across all five simulators, agents kept <strong>2,135 of 2,148</strong> wins and repaired <strong>38 of 241</strong> failed plans. The 38 repairs came at the cost of 13 lost wins. All 25 additional wins came from PHYRE. Across the other four simulators, gains and losses balanced out.</p>
+    </section>
+
+    <section id="analysis">
+      <h2>Analysis</h2>
+      <div class="choices" id="studies" role="group" aria-label="Choose an analysis">
+        <button type="button" data-figure="Taxonomy" aria-pressed="true">Where plans fail</button>
+        <button type="button" data-figure="StartOver" aria-pressed="false">Starting over</button>
+        <button type="button" data-figure="Feedback" aria-pressed="false">Replay feedback</button>
+        <button type="button" data-figure="First_attempts" aria-pressed="false">Open weights</button>
+      </div>
+      <p id="finding" aria-live="polite">Agents edited 228 of the 241 plans that stopped working. Only 88 edits changed what the simulator did. For example, adding a delay has no effect when the simulator already enforces it.</p>
+      <figure>
+        <a class="figure" href="assets/figures/Taxonomy.pdf" target="_blank" rel="noopener" aria-label="Open the selected figure as a PDF">
+          <img loading="lazy" src="assets/figures/Taxonomy.png" alt="Four paired examples show an unchanged action, a new action that misses, an invalid placement and a lost win.">
+        </a>
+        <figcaption>Each panel compares a failed revision on top with a successful plan below.</figcaption>
+      </figure>
+    </section>
+
+    <section id="citation">
+      <div class="heading">
+        <h2>BibTeX</h2>
+        <button type="button" id="copy" aria-live="polite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span>
+        </button>
+      </div>
+      <pre><code>@unpublished{hamid2026physlimits,
+  title  = {{PhysLimits}: Can {AI} Agents Adapt Their Plans When the Controls Change?},
+  author = {Hamid, Kaiser and Cui, Can and Liang, Nade},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+    </section>
+  </main>
+  <footer><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
