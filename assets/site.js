@@ -4,7 +4,6 @@ const clips = {
   "07_motor": "Kinetix cuts motor power in half. Starting the second motor one step later lets Astra reach the blue target.",
   "04_launch": "Virtual Tools rounds each placement to a grid. Astra moves the tool and both balls miss. Replaying the original plan still sends a ball into the goal.",
   "02_bar": "PHYRE limits the size of the red ball. Sol’s placement tips the bar away from the wall. Astra drops the ball on the other side and the bar touches the wall.",
-  "12_launch": "Two first attempts in Phy-Q, before any angle limit. Astra shoots at 2° and Qwen2.5-VL 3B at 45°. Both miss the target.",
   "05_feedback": "In PHYRE, Astra chooses cell 36 when the outcome is hidden. After learning the original plan failed, it chooses cell 35 and solves the puzzle."
 }
 
@@ -18,11 +17,6 @@ const studies = {
     text: "In a fresh comparison on the same 241 failed plans, showing the replay outcome increased the number of changed actions from 85 to 219. Successful repairs rose from 26 to 60.",
     alt: "Action changes and repairs by simulator, with the replay outcome hidden or shown.",
     caption: "Agents saw only the outcome of replay. They received no video or hint about what to change."
-  },
-  First_attempts: {
-    text: "These five first attempts compare Astra with Qwen2.5-VL 3B. In a separate test, we gave Qwen2.5-VL 3B and 7B the same 30 successful PHYRE plans. The smaller ball made 15 plans fail. Neither model repaired any of those 15 plans.",
-    alt: "First attempts by Astra and Qwen2.5-VL 3B on the same puzzle in each of the five simulators.",
-    caption: "Astra is on the left and Qwen2.5-VL 3B on the right. The Qwen examples use a fixed response format."
   }
 }
 

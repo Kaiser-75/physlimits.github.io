@@ -251,8 +251,8 @@ footer a:hover { text-decoration: underline; }
   .name img { margin-top: -.19em; }
   .authors { gap: 0 13px; font-size: clamp(14px, 4.05vw, 18px); margin-top: 15px; }
   .institutions { font-size: clamp(12px, 3.5vw, 16px); gap: 0 12px; }
-  nav { margin: 18px auto 0; display: grid; grid-template-columns: auto auto; gap: 8px; }
-  nav a { font-size: 14px; padding: 10px 16px; gap: 6px; }
+  nav { margin: 18px auto 0; gap: 7px; }
+  nav a { font-size: 14px; padding: 11px clamp(8px, 3vw, 16px); gap: 5px; }
   .teaser { margin-top: 24px; }
   figcaption { margin-top: 12px; font-size: 14px; }
   h2 { font-size: 27px; margin-bottom: 15px; }
@@ -266,6 +266,11 @@ footer a:hover { text-decoration: underline; }
   .scores { font-size: 14px; }
   .under-table { flex-direction: column; }
   pre { font-size: 12px; padding: 15px; }
+}
+
+@media (max-width: 350px) {
+  nav a { font-size: 13px; padding-inline: 9px; }
+  nav svg { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
