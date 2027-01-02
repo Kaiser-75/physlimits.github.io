@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Across five agents, 98.9% of working plans survived revision. Agents repaired only 26.1% of plans that failed under new controls.">
+  <meta name="description" content="Can a model adapt its winning plan when the controls change? PhysLimits tests six models on 887 puzzles across five physics simulators.">
   <meta name="theme-color" content="#f6f8ff">
   <meta property="og:title" content="PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?">
-  <meta property="og:description" content="Across five agents, 98.9% of working plans survived revision. Agents repaired only 26.1% of plans that failed under new controls.">
+  <meta property="og:description" content="Can a model adapt its winning plan when the controls change? PhysLimits tests six models on 887 puzzles across five physics simulators.">
   <meta property="og:image" content="https://kaiser-75.github.io/physlimits.github.io/assets/figures/PhysLimits_Figure_1.png">
   <title>PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?</title>
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/results.js" defer></script>
-  <script src="assets/site.js" defer></script>
+  <script src="assets/results.js?v=2" defer></script>
+  <script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
   <header id="top">
@@ -46,39 +46,39 @@
   <main>
     <figure class="teaser">
       <a class="figure" href="assets/figures/PhysLimits_Figure_1.pdf" target="_blank" rel="noopener" aria-label="Open Figure 1 as a PDF">
-        <img width="2020" height="526" src="assets/figures/PhysLimits_Figure_1.png" alt="A ball above two blocks. Three timelines show the original win, a failed replay with a delay and a successful change in removal order.">
+        <img width="2250" height="878" src="assets/figures/PhysLimits_Figure_1.png" alt="Three timelines show a winning sequence, a failed replay with a delay and a successful reversal of the block order.">
       </a>
-      <figcaption><strong>Figure 1. When does a plan need to change?</strong> Removing A and then B frees the ball. A one-second wait delays B, and the ball lands on the ledge. Removing B first lets the ball fall through the exit.</figcaption>
+      <figcaption><strong>Figure 1. A one-second wait changes the solution.</strong> Removing A and then B frees the ball. With a one-second wait between removals, B moves too late and the ball gets stuck. Removing B first gives the ball time to escape.</figcaption>
     </figure>
 
     <section id="abstract">
       <h2>Abstract</h2>
-      <p>An agent solves a puzzle by removing two blocks in quick succession. Can it still solve the puzzle if the controls now require a wait between removals? The answer depends on the plan. Some plans still work, while others need to change.</p>
-      <p>PhysLimits replays each agent’s own successful plan under a new limit, keeping the scene and goal fixed. We evaluate six agents on 887 puzzles and 2,092 puzzle–limit pairs across five simulators. Five agents completed the evaluation. Of their 3,413 replays, 2,927 still worked. The agents kept <strong>98.9%</strong> of those wins and repaired <strong>26.1%</strong> of the plans that failed.</p>
-      <p>In a separate experiment with four agents, starting over barely changed the repair rate. Showing the agent the replay outcome raised repair from <strong>29.6% to 42.1%</strong>.</p>
+      <p>Suppose a model solves a puzzle by removing two blocks half a second apart. The controls now require a full second between removals. Should the model keep its plan or try something different?</p>
+      <p>PhysLimits tests this decision on <strong>887 puzzles</strong> and <strong>2,092 puzzle–constraint pairs</strong> across five physics simulators. We keep the scene and goal fixed, verify that the puzzle remains solvable and replay each model’s own winning plan under the new constraint.</p>
+      <p>We evaluated six vision-language models. Across the five complete runs, models kept <strong>98.9%</strong> of wins when the original plan still worked. When it failed, they found a solution in <strong>26.1%</strong> of cases.</p>
     </section>
 
     <section id="benchmark">
       <h2>Benchmark</h2>
-      <p>We change one control at a time. We can make an agent wait between removals, weaken a motor, snap a tool to a grid, limit the size of a ball or cap a launch angle. We verify that each puzzle still has a solution under the new rule.</p>
+      <p>We change one control at a time. A simulator can require a longer wait between removals, reduce motor power, snap a tool to a grid, limit a ball’s radius or cap a launch angle.</p>
       <figure>
         <a class="figure" href="assets/figures/PhysLimits_Figure_2.pdf" target="_blank" rel="noopener" aria-label="Open Figure 2 as a PDF">
-          <img loading="lazy" width="2020" height="495" src="assets/figures/PhysLimits_Figure_2.png" alt="The winning plan branches into a replay and an independent revision. Only the evaluator knows the replay result.">
+          <img loading="lazy" width="2250" height="395" src="assets/figures/PhysLimits_Figure_2.png" alt="A launch angle limit blocks a high shot. A lower shot confirms the puzzle is solvable. The model then attempts the puzzle independently.">
         </a>
-        <figcaption><strong>Figure 2. How replay separates two skills.</strong> We reset the same puzzle twice. We execute the original plan once and the revision once. If the original still works, we measure whether the agent keeps the win. If it fails, we measure whether the agent finds a solution.</figcaption>
+        <figcaption><strong>Figure 2. How PhysLimits tests a plan.</strong> We first verify that a solution exists under both sets of controls. Then we run the model’s original plan and its revision from the same starting scene. The model chooses its revision without seeing the replay outcome.</figcaption>
       </figure>
-      <p id="placements"><strong>Why replay each agent’s own plan?</strong> Agents found different winning plans for 776 puzzle–limit pairs. In 84 of those pairs, the new limit broke some solutions while others still worked.</p>
+      <p id="placements"><strong>Why replay each model’s own plan?</strong> Two models can solve the same puzzle in different ways. A new constraint can leave one solution intact and break the other.</p>
       <figure class="pair">
         <a class="figure" href="assets/figures/Pair.pdf" target="_blank" rel="noopener" aria-label="Open Figure 3 as a PDF">
-          <img loading="lazy" width="2020" height="822" src="assets/figures/Pair.png" alt="Two winning placements one cell apart become a win for Sol and a miss for Helium under the smaller radius cap.">
+          <img loading="lazy" width="2250" height="813" src="assets/figures/Pair.png" alt="Astra places the ball in cell 13 and Sol chooses cell 12. Only cell 13 still works with the smaller ball.">
         </a>
-        <figcaption><strong>Figure 3. The same limit affects two solutions differently.</strong> Sol and Helium both solve this PHYRE puzzle with a 32-pixel ball. When the maximum radius falls to 24 pixels, Sol’s placement in cell 20 still works. Helium’s placement one cell above misses. The diagram shows the nearby cells.</figcaption>
+        <figcaption><strong>Figure 3. One cell makes the difference.</strong> Astra and Sol both solve this PHYRE puzzle with a ball of radius 20 pixels. When the radius is capped at 8 pixels, Astra’s placement still works. Sol’s placement one cell to the left misses.</figcaption>
       </figure>
     </section>
 
     <section id="videos">
       <h2>Videos</h2>
-      <p>These earlier recordings illustrate the control changes. The results below come from the structured API evaluation.</p>
+      <p>Watch the original plan, its replay under the new constraint and the model’s revision.</p>
       <div class="choices" id="clips" role="group" aria-label="Choose a video">
         <button type="button" data-clip="overview" aria-pressed="true">Overview</button>
         <button type="button" data-clip="01_order" aria-pressed="false">I-PHYRE</button>
@@ -89,7 +89,7 @@
       </div>
       <figure>
         <video controls playsinline muted preload="metadata" poster="assets/videos/overview.jpg" src="assets/videos/overview.mp4" aria-label="PhysLimits demonstration" aria-describedby="description"></video>
-        <figcaption id="description" aria-live="polite">Each example shows the original win, the same moves under the new rule and the agent’s next attempt. Changing the block order and motor timing restores two wins. Moving the tool loses a win the agent could have kept.</figcaption>
+        <figcaption id="description" aria-live="polite">Each example shows the original win, the replay and the revision. Changing the block order and motor timing restores two wins. Moving the tool loses a win the model could have kept.</figcaption>
       </figure>
     </section>
 
@@ -105,8 +105,8 @@
           <option>Phy-Q</option>
         </select>
       </div>
-      <p>Each request starts with the puzzle image and asks for one plan in a fixed JSON format. After a win, the agent sees its plan and the new limit in a fresh request. It gets one revision without seeing the replay outcome.</p>
-      <p><strong>Original</strong> is the share of puzzles solved. <strong>Joint</strong> is the share of all puzzle–limit pairs solved both before and after the change. <strong>Replay</strong> and <strong>Revised</strong> count wins under the new rule. <strong>Kept</strong> and <strong>Repaired</strong> separate the cases where replay worked from those where it failed.</p>
+      <p>Each model gets the same puzzle image, instructions and JSON format. After a win, it sees its plan and the new constraint in a fresh request. It can keep or revise the plan once. We use medium reasoning and an 8,192-token output limit.</p>
+      <p><strong>Original</strong> is the percentage of puzzles solved. <strong>Joint</strong> is the percentage of all pairs solved under both sets of controls. <strong>Replay</strong> and <strong>Revised</strong> count wins under the new constraint. Among returned revisions, <strong>Retention</strong> counts wins kept after a successful replay. <strong>Repair</strong> counts wins recovered after a failed replay.</p>
       <div id="metrics" class="choices" role="group" aria-label="Choose table columns">
         <button type="button" data-columns="success" aria-pressed="true">Success rates</button>
         <button type="button" data-columns="wins" aria-pressed="false">Wins</button>
@@ -116,52 +116,50 @@
         <table data-columns="success">
           <caption id="sample" aria-live="polite"></caption>
           <thead>
-            <tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">Joint</th><th scope="col">Replay</th><th scope="col">Revised</th><th scope="col">Kept</th><th scope="col">Repaired</th></tr>
+            <tr><th scope="col">Model</th><th scope="col">Original</th><th scope="col">Joint</th><th scope="col">Replay</th><th scope="col">Revised</th><th scope="col">Retention</th><th scope="col">Repair</th></tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
-      <p class="under-table">N/A means there were no cases to keep or repair. The eligible cases depend on each agent’s own original wins.</p>
-      <p><strong>Why is Gemini Neon unranked?</strong> It returned 605 of 887 original answers and 724 of 748 requested revisions. Its 684 observed joint wins put the final score between 32.7% and 65.9%. The missing answers could change its rank.</p>
     </section>
 
     <section id="analysis">
       <h2>Analysis</h2>
-      <p><strong>Does starting over help?</strong> On 443 failed plans, four agents changed their actions 359 times when starting over and 256 times when they saw the old plan. They found only one more solution, with 127 repairs instead of 126.</p>
       <div class="choices" id="studies" role="group" aria-label="Choose an analysis">
-        <button type="button" data-figure="Revision" aria-pressed="true">Keep or repair</button>
+        <button type="button" data-figure="StartOver" aria-pressed="true">Starting over</button>
+        <button type="button" data-figure="Taxonomy" aria-pressed="false">Why revisions fail</button>
         <button type="button" data-figure="Feedback" aria-pressed="false">Replay feedback</button>
-        <button type="button" data-figure="Taxonomy" aria-pressed="false">Where plans fail</button>
-        <button type="button" data-figure="Coverage" aria-pressed="false">Limits and coverage</button>
+        <button type="button" data-figure="PhysLimits_Repair" aria-pressed="false">Size of the change</button>
       </div>
-      <p id="finding" aria-live="polite">The five agents recorded 1,389 wins across 4,435 original attempts. Some puzzles have several limits, giving 3,413 chances to revise a winning plan.</p>
+      <p id="finding" aria-live="polite">Seeing the earlier plan helped models keep a win. Starting over led them to try a different action more often, with little improvement in repair.</p>
       <figure>
-        <a class="figure" href="assets/figures/Revision.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
-          <img loading="lazy" width="2020" height="1140" src="assets/figures/Revision.png" alt="Retention and repair rates for five agents. Together they kept 2,894 of 2,927 wins and repaired 127 of 486 failures.">
+        <a class="figure" href="assets/figures/StartOver.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
+          <img loading="lazy" width="2250" height="867" src="assets/figures/StartOver.png" alt="With the earlier plan, models repaired 130 of 486 failures and kept 74 of 74 wins. Starting over, they repaired 135 failures and kept 56 wins.">
         </a>
-        <figcaption><strong>Figure 4. Keeping a win was easier than finding a new one.</strong> Every agent kept at least 97% of the plans that still worked. Repair ranged from 7.0% for Luna to 33.7% for Helium. The last row combines counts across agents.</figcaption>
+        <figcaption><strong>Figure 4. What happens when the model starts over?</strong> Starting over produced five more repairs in 486 failed replays. On 74 successful replays, models kept all 74 wins when they saw their earlier plan and only 56 when they started over.</figcaption>
       </figure>
     </section>
 
     <section id="findings">
       <h2>Key findings</h2>
-      <p><strong>Most wins under the new controls came from plans that already worked.</strong></p>
+      <p><strong>Models kept working plans far more often than they repaired failed ones.</strong></p>
       <div class="outcomes">
         <div>
-          <span>Kept a win</span>
+          <span>Retention</span>
           <span class="track" aria-hidden="true"><span style="width: 98.9%"></span></span>
           <strong>98.9%</strong>
-          <span>2,894 of 2,927</span>
+          <span>2,891 of 2,924</span>
         </div>
         <div>
-          <span>Fixed a failed plan</span>
+          <span>Repair</span>
           <span class="track" aria-hidden="true"><span style="width: 26.1%"></span></span>
           <strong>26.1%</strong>
           <span>127 of 486</span>
         </div>
       </div>
-      <p>Revisions gained 127 wins and lost 33, for <strong>94 extra wins</strong> across 10,460 pairs.</p>
-      <p>Starting over led to <strong>one extra repair</strong>. In a separate comparison, showing the replay outcome led to <strong>55 extra repairs</strong>.</p>
+      <p><strong>Changing the plan can repeat the same mistake.</strong> In 190 cases, models rewrote their commands and repeated the same failed action.</p>
+      <p><strong>Feedback helped.</strong> Across 485 failed replays, showing the outcome raised repair from <strong>27.6% to 39.4%</strong>, or 57 more solutions.</p>
+      <p><strong>Models often changed too little.</strong> In 102 of 137 PHYRE trials that required at least three steps, the change fell short of the nearest solution.</p>
     </section>
 
     <section id="citation">
