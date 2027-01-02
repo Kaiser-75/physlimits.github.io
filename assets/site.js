@@ -7,43 +7,39 @@ if (pendingLink) {
 
 const clips = {
   overview: document.querySelector("#description").textContent,
-  "01_order": "The simulator makes both agents wait two seconds between removals. Neon keeps the same order and the ball gets stuck. Sol removes block 2 first and the ball falls.",
-  "07_motor": "At half power, the green arm falls short of the blue target. Astra starts the second motor one step later and the arm reaches it.",
-  "04_launch": "The simulator rounds each tool position to the nearest grid point. Astra moves the tool and both balls miss. The original placement still sends a ball into the green goal.",
-  "02_bar": "With a smaller red ball, Sol’s placement tips the bar away from the wall. Astra drops the ball on the other side and the bar touches the wall.",
-  "05_feedback": "With the replay result hidden, Astra chooses cell 36 and misses. After learning that the earlier plan failed, Astra moves the ball one cell to the left and solves the puzzle."
+  "01_order": "With a two-second wait, Neon’s order traps the ball. Sol removes block 2 first and frees it.",
+  "07_motor": "At half power, the arm falls short. Starting the second motor one step later brings the target within reach.",
+  "04_launch": "The original placement still works after the tool snaps to the grid. Astra moves it and both balls miss.",
+  "02_bar": "Sol tips the bar away from the wall. Astra drops the smaller ball on the other side and tips the bar toward it.",
+  "05_feedback": "After learning that the replay failed, Astra moves the ball one cell left and solves the puzzle."
 }
 
 const studies = {
   "original-plan": {
     "title": "Figure 4. Effect of the original plan.",
-    "caption": "When replay succeeded (74 viable trials), agents retained all 74 wins with the original plan and 56 without it. When replay failed (486 disrupted trials), starting over led to five more repairs.",
+    "caption": "Starting over yielded five more repairs in 486 disrupted trials but cost 18 wins in 74 viable trials.",
     "alt": "After an unsuccessful replay, agents repaired 130 of 486 plans by revising and 135 by starting over. After a successful replay, they retained 74 of 74 wins by revising and 56 by starting over.",
-    "text": "We asked agents to revise their original plan or start over. In both cases, we hid the replay outcome.",
     "width": 2250,
     "height": 867
   },
   "revision-failures": {
     "title": "Figure 5. Four ways a revision can fail.",
-    "caption": "From left to right, the agent repeats a failed action, moves the ball in the wrong direction, places a tool inside a wall, or changes a plan that still works.",
-    "alt": "Four simulated puzzles show how timing, direction, placement and unnecessary changes can cost a win.",
-    "text": "In the first example, Neon adds a two-second wait between removals. The controller already enforces that wait, so the ball follows the same path. Sol reverses the order and frees the ball.",
+    "caption": "The top row shows failed revisions. The bottom row shows a solution for each puzzle.",
+    "alt": "The agent repeats a failed action, tips the bar the wrong way, places a tool inside a wall or changes a plan that still works.",
     "width": 2250,
     "height": 753
   },
   "feedback-by-simulator": {
     "title": "Figure 6. Effect of replay feedback.",
-    "caption": "Across 485 disrupted trials, showing the replay outcome raised the action-change rate from 58.6% to 97.3% and the repair rate from 27.6% to 39.4%.",
+    "caption": "With feedback, agents changed their actions in 97.3% of 485 disrupted trials but repaired only 39.4% of plans.",
     "alt": "Bars compare action changes and plan repairs in five simulators with the outcome hidden or shown. In Kinetix, agents changed their action in all 72 trials with feedback but repaired only 14 plans.",
-    "text": "We either hid the replay outcome or told agents whether the replay was a win, a miss or invalid. They received no instructions on how to repair the plan.",
     "width": 2250,
     "height": 1562
   },
   "phyre-repair-distance": {
     "title": "Figure 7. Repair distance in PHYRE.",
-    "caption": "We grouped 325 disrupted trials by repair distance. With the replay outcome shown, agents repaired 97 of 127 plans that needed one step and 22 of 137 that needed at least three.",
+    "caption": "One step moves the ball one cell or changes its radius by four pixels. Repair drops as the nearest solution gets farther away.",
     "alt": "With the outcome shown, agents changed their action in nearly every trial. Repair fell from 76.4% at one step to 29.5% at two steps and 16.1% at three or more steps.",
-    "text": "Repair distance is the fewest steps from the replayed action to a successful placement. One step moves the ball one cell horizontally or vertically, or changes its radius by four pixels.",
     "width": 2250,
     "height": 1200
   }
@@ -73,9 +69,6 @@ function showClip(name, play) {
 }
 
 choose(document.querySelector("#clips"), button => showClip(button.dataset.clip, true))
-document.querySelector("#motor-example").addEventListener("click", () => {
-  document.querySelector('[data-clip="07_motor"]').click()
-})
 if (mobile.matches) showClip("overview", false)
 mobile.addEventListener("change", () => {
   if (document.querySelector("#clips [aria-pressed=true]").dataset.clip === "overview") {
@@ -83,7 +76,6 @@ mobile.addEventListener("change", () => {
   }
 })
 
-const finding = document.querySelector("#finding")
 const figure = document.querySelector("#analysis img")
 const caption = document.querySelector("#analysis figcaption")
 
@@ -91,7 +83,6 @@ choose(document.querySelector("#studies"), button => {
   const key = button.dataset.figure
   const study = studies[key]
   const path = "assets/figures/" + key
-  finding.textContent = study.text
   figure.src = path + ".png"
   figure.alt = study.alt
   figure.width = study.width

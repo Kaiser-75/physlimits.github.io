@@ -11,9 +11,9 @@
   <title>PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?</title>
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
   <script src="assets/results.js?v=2" defer></script>
-  <script src="assets/site.js?v=5" defer></script>
+  <script src="assets/site.js?v=6" defer></script>
 </head>
 <body>
   <header id="top">
@@ -48,50 +48,16 @@
       <a class="figure" href="assets/figures/block-removal.pdf" target="_blank" rel="noopener" aria-label="Open Figure 1 as a PDF">
         <img width="2250" height="878" src="assets/figures/block-removal.png" alt="Three timelines show a winning sequence, a failed replay with a delay and a successful reversal of the block order.">
       </a>
-      <figcaption><strong>Figure 1. When does a plan need to change?</strong> Removing A and then B frees the ball (top). With a one-second wait between removals, the ball settles on the ledge (middle). Removing B first lets it fall (bottom).</figcaption>
+      <figcaption><strong>Figure 1. A one-second delay traps the ball.</strong> Removing B before A frees it.</figcaption>
     </figure>
 
     <section id="abstract">
-      <h2>Abstract</h2>
-      <p>Embodied agents, including coding agents that generate robot control programs, must determine whether their physical plans remain effective when execution capabilities change. Successful adaptation may require a different physical strategy.</p>
-      <p>We introduce PhysLimits, a benchmark for evaluating adaptive physical reasoning in vision-language agents, comprising <strong>887 puzzles</strong> and <strong>2,092 verified puzzle-constraint pairs</strong> across five physics environments. We modify execution constraints while preserving the initial scene and goal, and verify solvability under both conditions. An agent-specific replay protocol distinguishes retention of task success from repair of disrupted plans.</p>
-      <p>We evaluate six vision-language agents. Across 3,410 trials from five complete runs, <strong>retention reaches 98.9%</strong>, while <strong>repair reaches 26.1%</strong>. Agents frequently revise commands without changing the post-controller action sequence. Revealing the replay outcome improves repair, yet many action adjustments in PHYRE remain below the minimum distance required for a successful placement.</p>
-    </section>
-
-    <aside id="robot-control" aria-labelledby="robot-question">
-      <h3 id="robot-question">What if a robot’s motor weakens?</h3>
-      <p>A coding agent programs a robot to push a box across a table. Will the same commands still work at lower power? Would a longer push be enough, or should the robot push from a different angle?</p>
-      <p><a id="motor-example" href="#videos">Watch the Kinetix arm at half power</a></p>
-      <div class="related">
-        <strong>Related work</strong>
-        <a href="https://arxiv.org/abs/2603.22435">CaP-X</a>
-        <a href="https://arxiv.org/abs/2609.27308">EmbodiedSWE</a>
-        <a href="https://arxiv.org/abs/2611.12177">Embodied First Exam</a>
-        <a href="https://arxiv.org/abs/2612.37604">Body-of-Thought</a>
-      </div>
-    </aside>
-
-    <section id="benchmark">
-      <h2>Benchmark</h2>
-      <p>We change one control at a time and keep the scene, goal and time limit fixed. A simulator can require a longer wait between removals, reduce motor power, snap a tool to a grid, limit a ball’s radius or cap a launch angle.</p>
-      <figure>
-        <a class="figure" href="assets/figures/benchmark-overview.pdf" target="_blank" rel="noopener" aria-label="Open Figure 2 as a PDF">
-          <img loading="lazy" width="2250" height="395" src="assets/figures/benchmark-overview.png" alt="A launch angle limit blocks a high shot. A lower shot confirms the puzzle is solvable. The agent then attempts the puzzle independently.">
-        </a>
-        <figcaption><strong>Figure 2. How PhysLimits tests a plan.</strong> A lower shot confirms that the puzzle is still solvable under the new angle limit. The agent solves the original puzzle independently. We tell it the new limit and ask for one plan, keeping the replay outcome hidden.</figcaption>
-      </figure>
-      <p id="placements"><strong>Why replay each agent’s own plan?</strong> Two agents can solve the same puzzle in different ways. A new constraint can leave one solution intact and break the other.</p>
-      <figure class="pair">
-        <a class="figure" href="assets/figures/ball-placement.pdf" target="_blank" rel="noopener" aria-label="Open Figure 3 as a PDF">
-          <img loading="lazy" width="2250" height="813" src="assets/figures/ball-placement.png" alt="Astra places the ball in cell 13 and Sol chooses cell 12. Only cell 13 still works with the smaller ball.">
-        </a>
-        <figcaption><strong>Figure 3. One cell makes the difference.</strong> With a 20-pixel radius, Astra and Sol both solve the puzzle. When the radius is capped at 8 pixels, Astra’s placement in cell 13 still works. Sol’s placement in cell 12 misses.</figcaption>
-      </figure>
+      <h2>Overview</h2>
+      <p>Did the agent adapt, or did its original plan still work? PhysLimits changes one control and replays each agent’s winning plan. Across five complete runs, agents kept <strong>98.9% of wins</strong> when replay succeeded but repaired only <strong>26.1% of plans</strong> when it failed.</p>
     </section>
 
     <section id="videos">
       <h2>Videos</h2>
-      <p>Watch the original plan, its replay under the new constraint and the agent’s revision.</p>
       <div class="choices" id="clips" role="group" aria-label="Choose a video">
         <button type="button" data-clip="overview" aria-pressed="true">Overview</button>
         <button type="button" data-clip="01_order" aria-pressed="false">I-PHYRE</button>
@@ -102,7 +68,24 @@
       </div>
       <figure>
         <video controls playsinline muted preload="metadata" poster="assets/videos/overview.jpg" src="assets/videos/overview.mp4" aria-label="PhysLimits demonstration" aria-describedby="description"></video>
-        <figcaption id="description" aria-live="polite">Each example shows the original win, the replay and the revision. Changing the block order and motor timing restores two wins. Moving the tool loses a win the agent could have kept.</figcaption>
+        <figcaption id="description" aria-live="polite">Compare the original plan, its replay under the new limit and the agent’s revision.</figcaption>
+      </figure>
+    </section>
+
+    <section id="benchmark">
+      <h2>Benchmark</h2>
+      <p>PhysLimits covers <strong>887 puzzles</strong> across <strong>five simulators</strong>. We keep the scene and goal fixed and verify solvability under both conditions for all <strong>2,092 puzzle–constraint pairs</strong>.</p>
+      <figure>
+        <a class="figure" href="assets/figures/benchmark-overview.pdf" target="_blank" rel="noopener" aria-label="Open Figure 2 as a PDF">
+          <img loading="lazy" width="2250" height="395" src="assets/figures/benchmark-overview.png" alt="A lower shot confirms the puzzle is solvable under the new angle limit. The agent then solves the original puzzle independently.">
+        </a>
+        <figcaption><strong>Figure 2. A new angle limit.</strong> The agent sees the new limit and its winning plan. It chooses its next shot without seeing the replay outcome.</figcaption>
+      </figure>
+      <figure class="pair" id="placements">
+        <a class="figure" href="assets/figures/ball-placement.pdf" target="_blank" rel="noopener" aria-label="Open Figure 3 as a PDF">
+          <img loading="lazy" width="2250" height="813" src="assets/figures/ball-placement.png" alt="Astra and Sol both win with a 20-pixel ball radius. At 8 pixels, Astra’s placement in cell 13 wins and Sol’s in cell 12 misses.">
+        </a>
+        <figcaption><strong>Figure 3. Why replay each agent’s own plan?</strong> With a smaller ball, Astra’s placement still works. Sol’s placement one cell to the left fails.</figcaption>
       </figure>
     </section>
 
@@ -118,8 +101,6 @@
           <option>Phy-Q</option>
         </select>
       </div>
-      <p>Each agent receives the same puzzle image, instructions and JSON schema. After a win, it sees its original plan and the new constraint in a fresh request. It can keep or revise the plan once. We use medium reasoning and an 8,192-token output limit.</p>
-      <p><strong>Original</strong> is the percentage of puzzles solved. <strong>Joint</strong> is the percentage of all pairs solved under both sets of controls. <strong>Replay</strong> and <strong>Revised</strong> count wins under the new constraint. Among returned revisions, <strong>Retention</strong> counts wins kept after a successful replay. <strong>Repair</strong> counts wins recovered after a failed replay.</p>
       <div id="metrics" class="choices" role="group" aria-label="Choose table columns">
         <button type="button" data-columns="success" aria-pressed="true">Success rates</button>
         <button type="button" data-columns="wins" aria-pressed="false">Wins</button>
@@ -134,6 +115,12 @@
           <tbody></tbody>
         </table>
       </div>
+      <details>
+        <summary>How we score the plans</summary>
+        <p>Six vision-language agents get the same image, instructions and JSON schema. After a win, each gets one chance to keep or revise its plan under the new limit. We use medium reasoning and an 8,192-token output limit.</p>
+        <p><strong>Original</strong> measures the share of puzzles solved. <strong>Joint</strong> measures the share of pairs solved under both sets of controls. <strong>Replay</strong> and <strong>Revised</strong> count wins under the new limit using the original and revised plans.</p>
+        <p>Among returned revisions, <strong>Retention</strong> measures wins kept after a successful replay. <strong>Repair</strong> measures wins recovered after a failed replay.</p>
+      </details>
     </section>
 
     <section id="analysis">
@@ -144,18 +131,16 @@
         <button type="button" data-figure="feedback-by-simulator" aria-pressed="false">Replay feedback</button>
         <button type="button" data-figure="phyre-repair-distance" aria-pressed="false">Repair distance</button>
       </div>
-      <p id="finding" aria-live="polite">We asked agents to revise their original plan or start over. In both cases, we hid the replay outcome.</p>
       <figure>
         <a class="figure" href="assets/figures/original-plan.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
           <img loading="lazy" width="2250" height="867" src="assets/figures/original-plan.png" alt="After an unsuccessful replay, agents repaired 130 of 486 plans by revising and 135 by starting over. After a successful replay, they retained 74 of 74 wins by revising and 56 by starting over.">
         </a>
-        <figcaption><strong>Figure 4. Effect of the original plan.</strong> When replay succeeded (74 viable trials), agents retained all 74 wins with the original plan and 56 without it. When replay failed (486 disrupted trials), starting over led to five more repairs.</figcaption>
+        <figcaption aria-live="polite"><strong>Figure 4. Effect of the original plan.</strong> Starting over yielded five more repairs in 486 disrupted trials but cost 18 wins in 74 viable trials.</figcaption>
       </figure>
     </section>
 
     <section id="findings">
       <h2>Key findings</h2>
-      <p><strong>Agents kept working plans far more often than they repaired failed ones.</strong></p>
       <div class="outcomes">
         <div>
           <span>Retention</span>
@@ -170,9 +155,11 @@
           <span>127 of 486</span>
         </div>
       </div>
-      <p><strong>Different commands can produce identical actions.</strong> Agents repeated a failed action 211 times. In 190 of those cases, they had changed their commands.</p>
-      <p><strong>Replay feedback improved repair in all five environments.</strong> Across 485 matched trials, showing the outcome raised repair from <strong>27.6% to 39.4%</strong>, a gain of 11.8 percentage points.</p>
-      <p><strong>Agents often changed too little.</strong> Even with feedback, their adjustments fell short of the nearest solution in 102 of 137 PHYRE trials requiring at least three steps.</p>
+      <ul>
+        <li>Agents changed their commands in <strong>190 of 211</strong> cases where they repeated a failed action.</li>
+        <li>Showing the replay outcome raised repair from <strong>27.6% to 39.4%</strong> across 485 matched trials.</li>
+        <li>Even with feedback, agents moved too little in <strong>102 of 137</strong> PHYRE trials that required at least three steps.</li>
+      </ul>
     </section>
 
     <section id="citation">
