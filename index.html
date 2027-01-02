@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/results.js?v=2" defer></script>
-  <script src="assets/site.js?v=2" defer></script>
+  <script src="assets/site.js?v=3" defer></script>
 </head>
 <body>
   <header id="top">
@@ -62,17 +62,17 @@
       <h2>Benchmark</h2>
       <p>We change one control at a time. A simulator can require a longer wait between removals, reduce motor power, snap a tool to a grid, limit a ball’s radius or cap a launch angle.</p>
       <figure>
-        <a class="figure" href="assets/figures/PhysLimits_Figure_2.pdf" target="_blank" rel="noopener" aria-label="Open Figure 2 as a PDF">
-          <img loading="lazy" width="2250" height="395" src="assets/figures/PhysLimits_Figure_2.png" alt="A launch angle limit blocks a high shot. A lower shot confirms the puzzle is solvable. The model then attempts the puzzle independently.">
+        <a class="figure" href="assets/figures/benchmark-overview.pdf" target="_blank" rel="noopener" aria-label="Open Figure 2 as a PDF">
+          <img loading="lazy" width="2250" height="395" src="assets/figures/benchmark-overview.png" alt="A launch angle limit blocks a high shot. A lower shot confirms the puzzle is solvable. The model then attempts the puzzle independently.">
         </a>
-        <figcaption><strong>Figure 2. How PhysLimits tests a plan.</strong> We first verify that a solution exists under both sets of controls. Then we run the model’s original plan and its revision from the same starting scene. The model chooses its revision without seeing the replay outcome.</figcaption>
+        <figcaption><strong>Figure 2. How PhysLimits tests a plan.</strong> A lower shot confirms that the puzzle is still solvable under the new angle limit. The model then solves the original puzzle and decides whether to change its plan. We replay its original plan separately and keep the outcome hidden.</figcaption>
       </figure>
       <p id="placements"><strong>Why replay each model’s own plan?</strong> Two models can solve the same puzzle in different ways. A new constraint can leave one solution intact and break the other.</p>
       <figure class="pair">
-        <a class="figure" href="assets/figures/Pair.pdf" target="_blank" rel="noopener" aria-label="Open Figure 3 as a PDF">
-          <img loading="lazy" width="2250" height="813" src="assets/figures/Pair.png" alt="Astra places the ball in cell 13 and Sol chooses cell 12. Only cell 13 still works with the smaller ball.">
+        <a class="figure" href="assets/figures/ball-placement.pdf" target="_blank" rel="noopener" aria-label="Open Figure 3 as a PDF">
+          <img loading="lazy" width="2250" height="813" src="assets/figures/ball-placement.png" alt="Astra places the ball in cell 13 and Sol chooses cell 12. Only cell 13 still works with the smaller ball.">
         </a>
-        <figcaption><strong>Figure 3. One cell makes the difference.</strong> Astra and Sol both solve this PHYRE puzzle with a ball of radius 20 pixels. When the radius is capped at 8 pixels, Astra’s placement still works. Sol’s placement one cell to the left misses.</figcaption>
+        <figcaption><strong>Figure 3. One cell makes the difference.</strong> With a 20-pixel radius, Astra and Sol both solve the puzzle. When the radius is capped at 8 pixels, Astra’s placement in cell 13 still works. Sol’s placement in cell 12 misses.</figcaption>
       </figure>
     </section>
 
@@ -126,15 +126,15 @@
     <section id="analysis">
       <h2>Analysis</h2>
       <div class="choices" id="studies" role="group" aria-label="Choose an analysis">
-        <button type="button" data-figure="StartOver" aria-pressed="true">Starting over</button>
-        <button type="button" data-figure="Taxonomy" aria-pressed="false">Why revisions fail</button>
-        <button type="button" data-figure="Feedback" aria-pressed="false">Replay feedback</button>
-        <button type="button" data-figure="PhysLimits_Repair" aria-pressed="false">Size of the change</button>
+        <button type="button" data-figure="starting-over" aria-pressed="true">Starting over</button>
+        <button type="button" data-figure="revision-failures" aria-pressed="false">Why revisions fail</button>
+        <button type="button" data-figure="replay-feedback" aria-pressed="false">Replay feedback</button>
+        <button type="button" data-figure="repair-distance" aria-pressed="false">Size of the change</button>
       </div>
       <p id="finding" aria-live="polite">Seeing the earlier plan helped models keep a win. Starting over led them to try a different action more often, with little improvement in repair.</p>
       <figure>
-        <a class="figure" href="assets/figures/StartOver.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
-          <img loading="lazy" width="2250" height="867" src="assets/figures/StartOver.png" alt="With the earlier plan, models repaired 130 of 486 failures and kept 74 of 74 wins. Starting over, they repaired 135 failures and kept 56 wins.">
+        <a class="figure" href="assets/figures/starting-over.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
+          <img loading="lazy" width="2250" height="867" src="assets/figures/starting-over.png" alt="With the earlier plan, models repaired 130 of 486 failures and kept 74 of 74 wins. Starting over, they repaired 135 failures and kept 56 wins.">
         </a>
         <figcaption><strong>Figure 4. What happens when the model starts over?</strong> Starting over produced five more repairs in 486 failed replays. On 74 successful replays, models kept all 74 wins when they saw their earlier plan and only 56 when they started over.</figcaption>
       </figure>

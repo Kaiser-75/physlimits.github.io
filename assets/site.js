@@ -15,7 +15,7 @@ const clips = {
 }
 
 const studies = {
-  "StartOver": {
+  "starting-over": {
     "title": "Figure 4. What happens when the model starts over?",
     "caption": "Starting over produced five more repairs in 486 failed replays. On 74 successful replays, models kept all 74 wins when they saw their earlier plan and only 56 when they started over.",
     "alt": "With the earlier plan, models repaired 130 of 486 failures and kept 74 of 74 wins. Starting over, they repaired 135 failures and kept 56 wins.",
@@ -23,7 +23,7 @@ const studies = {
     "width": 2250,
     "height": 867
   },
-  "Taxonomy": {
+  "revision-failures": {
     "title": "Figure 5. Four ways a revision can fail.",
     "caption": "From left to right, the model repeats a failed action, moves the ball in the wrong direction, places a tool inside a wall, or changes a plan that still works.",
     "alt": "Four simulated puzzles show how timing, direction, placement and unnecessary changes can cost a win.",
@@ -31,7 +31,7 @@ const studies = {
     "width": 2250,
     "height": 753
   },
-  "Feedback": {
+  "replay-feedback": {
     "title": "Figure 6. Replay feedback improved repair in all five simulators.",
     "caption": "Across the same 485 failed replays, models changed their actions in 284 cases without feedback and 472 with it. Repairs rose from 134 to 191.",
     "alt": "Bars compare action changes and repairs with the replay outcome hidden or shown. In Virtual Tools, repair rose from 25% to 66.7%.",
@@ -39,7 +39,7 @@ const studies = {
     "width": 2250,
     "height": 1562
   },
-  "PhysLimits_Repair": {
+  "repair-distance": {
     "title": "Figure 7. Larger changes were harder to find.",
     "caption": "With feedback, models solved 97 of 127 trials that needed one step and 22 of 137 that needed at least three. In 102 of those 137 cases, the model moved too little to reach any solution.",
     "alt": "Repair with feedback dropped from 76.4% at one step to 29.5% at two steps and 16.1% at three or more.",
