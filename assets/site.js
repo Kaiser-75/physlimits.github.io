@@ -15,11 +15,11 @@ const clips = {
 }
 
 const studies = {
-  "starting-over": {
-    "title": "Figure 4. What happens when the model starts over?",
-    "caption": "Starting over produced five more repairs in 486 failed replays. On 74 successful replays, models kept all 74 wins when they saw their earlier plan and only 56 when they started over.",
-    "alt": "With the earlier plan, models repaired 130 of 486 failures and kept 74 of 74 wins. Starting over, they repaired 135 failures and kept 56 wins.",
-    "text": "Seeing the earlier plan helped models keep a win. Starting over led them to try a different action more often, with little improvement in repair.",
+  "original-plan": {
+    "title": "Figure 4. Effect of the original plan.",
+    "caption": "When replay succeeded (74 viable trials), agents retained all 74 wins with the original plan and 56 without it. When replay failed (486 disrupted trials), starting over led to five more repairs.",
+    "alt": "After an unsuccessful replay, agents repaired 130 of 486 plans by revising and 135 by starting over. After a successful replay, they retained 74 of 74 wins by revising and 56 by starting over.",
+    "text": "We asked agents to revise their original plan or start over. In both cases, we hid the replay outcome.",
     "width": 2250,
     "height": 867
   },
@@ -31,19 +31,19 @@ const studies = {
     "width": 2250,
     "height": 753
   },
-  "replay-feedback": {
-    "title": "Figure 6. Replay feedback improved repair in all five simulators.",
-    "caption": "Across the same 485 failed replays, models changed their actions in 284 cases without feedback and 472 with it. Repairs rose from 134 to 191.",
-    "alt": "Bars compare action changes and repairs with the replay outcome hidden or shown. In Virtual Tools, repair rose from 25% to 66.7%.",
-    "text": "What if the model knows how the replay ended? We told it whether the plan succeeded, missed the goal or was invalid. The model had to decide how to fix it.",
+  "feedback-by-simulator": {
+    "title": "Figure 6. Effect of replay feedback.",
+    "caption": "Across 485 disrupted trials, showing the replay outcome raised the action-change rate from 58.6% to 97.3% and the repair rate from 27.6% to 39.4%.",
+    "alt": "Bars compare action changes and plan repairs in five simulators with the outcome hidden or shown. In Kinetix, agents changed their action in all 72 trials with feedback but repaired only 14 plans.",
+    "text": "We either hid the replay outcome or told agents whether the replay was a win, a miss or invalid. They received no instructions on how to repair the plan.",
     "width": 2250,
     "height": 1562
   },
-  "repair-distance": {
-    "title": "Figure 7. Larger changes were harder to find.",
-    "caption": "With feedback, models solved 97 of 127 trials that needed one step and 22 of 137 that needed at least three. In 102 of those 137 cases, the model moved too little to reach any solution.",
-    "alt": "Repair with feedback dropped from 76.4% at one step to 29.5% at two steps and 16.1% at three or more.",
-    "text": "In PHYRE, we tried every legal ball placement to find the nearest solution. One step moves the ball one cell horizontally or vertically, or changes its radius by four pixels.",
+  "phyre-repair-distance": {
+    "title": "Figure 7. Repair distance in PHYRE.",
+    "caption": "We grouped 325 disrupted trials by repair distance. With the replay outcome shown, agents repaired 97 of 127 plans that needed one step and 22 of 137 that needed at least three.",
+    "alt": "With the outcome shown, agents changed their action in nearly every trial. Repair fell from 76.4% at one step to 29.5% at two steps and 16.1% at three or more steps.",
+    "text": "Repair distance is the fewest steps from the replayed action to a successful placement. One step moves the ball one cell horizontally or vertically, or changes its radius by four pixels.",
     "width": 2250,
     "height": 1200
   }
