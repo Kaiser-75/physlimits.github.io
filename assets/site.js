@@ -96,6 +96,14 @@ choose(document.querySelector("#studies"), button => {
 
 const dataset = document.querySelector("#dataset")
 const table = document.querySelector("tbody")
+const takeaways = {
+  "All": "Across the five complete runs, the original plan still worked in 86% of replays. Revisions recovered 127 wins and lost 33, raising joint success by 0.9 percentage points.",
+  "I-PHYRE": "Across the five complete runs, the longer wait disrupted 51 plans. Agents repeated the same failed action sequence in 41 cases and repaired only 5 plans.",
+  "Kinetix": "Across the five complete runs, agents changed their actions in 53 of 72 cases where the original plan failed at lower power. Only 11 of those changes reached the goal.",
+  "Virtual Tools": "Across the five complete runs, agents kept 79 of 80 wins after tools snapped to the grid. When the original placement failed, they found a solution in just 4 of 24 cases.",
+  "PHYRE": "Across the five complete runs, agents repaired 104 of 325 failed plans in PHYRE (32%). In the other four simulators combined, they repaired 23 of 161 (14.3%).",
+  "Phy-Q": "Across the five complete runs, the angle limit disrupted only 14 of 1,350 replays. Agents recovered three wins and lost three, leaving the total unchanged."
+}
 
 function fraction(wins, losses) {
   return wins + losses ? wins + "/" + (wins + losses) : "N/A"
@@ -105,6 +113,7 @@ function showResults() {
   const {puzzles, pairs, results} = scores[dataset.value]
   const count = pairs.toLocaleString("en-US")
   document.querySelector("#sample").textContent = puzzles + " puzzles · " + count + " pairs"
+  document.querySelector("#takeaway").textContent = takeaways[dataset.value]
   const first = Math.max(...results.map(row => row.original))
   const joint = Math.max(...results.map(row => row.revised))
   table.replaceChildren()
@@ -126,7 +135,7 @@ function showResults() {
 }
 
 choose(document.querySelector("#metrics"), button => {
-  document.querySelector("table").dataset.columns = button.dataset.columns
+  document.querySelector("#results").dataset.columns = button.dataset.columns
 })
 dataset.addEventListener("change", showResults)
 showResults()

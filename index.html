@@ -11,9 +11,9 @@
   <title>PhysLimits: Can AI Agents Adapt Their Plans When the Controls Change?</title>
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
   <script src="assets/results.js?v=2" defer></script>
-  <script src="assets/site.js?v=6" defer></script>
+  <script src="assets/site.js?v=7" defer></script>
 </head>
 <body>
   <header id="top">
@@ -52,8 +52,9 @@
     </figure>
 
     <section id="abstract">
-      <h2>Overview</h2>
-      <p>Did the agent adapt, or did its original plan still work? PhysLimits changes one control and replays each agent’s winning plan. Across five complete runs, agents kept <strong>98.9% of wins</strong> when replay succeeded but repaired only <strong>26.1% of plans</strong> when it failed.</p>
+      <h2>Abstract</h2>
+      <p>If an AI agent solves a task after its controls change, how can we tell whether it adapted? Its original plan may still work. We present <strong>PhysLimits</strong>, a benchmark of 887 puzzles across five physics simulators. After an agent solves a puzzle, we change one control and ask it to keep or revise its plan. We replay its original plan under the new limit and keep the outcome hidden from the agent.</p>
+      <p>We evaluated six vision-language agents. Across the five complete runs, agents retained <strong>98.9%</strong> of wins when the original plan still worked. When it failed, they found a new solution in only <strong>26.1%</strong> of cases. Agents often rewrote their commands but repeated the same physical action. Telling them that replay had failed helped them find alternatives.</p>
     </section>
 
     <section id="videos">
@@ -74,7 +75,7 @@
 
     <section id="benchmark">
       <h2>Benchmark</h2>
-      <p>PhysLimits covers <strong>887 puzzles</strong> across <strong>five simulators</strong>. We keep the scene and goal fixed and verify solvability under both conditions for all <strong>2,092 puzzle–constraint pairs</strong>.</p>
+      <p>We change one limit, such as motor power or the wait between moves, while keeping the scene and goal fixed. All <strong>2,092 puzzle–constraint pairs</strong> have a verified solution under both sets of controls.</p>
       <figure>
         <a class="figure" href="assets/figures/benchmark-overview.pdf" target="_blank" rel="noopener" aria-label="Open Figure 2 as a PDF">
           <img loading="lazy" width="2250" height="395" src="assets/figures/benchmark-overview.png" alt="A lower shot confirms the puzzle is solvable under the new angle limit. The agent then solves the original puzzle independently.">
@@ -89,7 +90,7 @@
       </figure>
     </section>
 
-    <section id="results">
+    <section id="results" data-columns="success">
       <div class="heading">
         <h2>Results</h2>
         <select id="dataset" aria-label="Filter results by simulator">
@@ -106,8 +107,13 @@
         <button type="button" data-columns="wins" aria-pressed="false">Wins</button>
         <button type="button" data-columns="revisions" aria-pressed="false">Revisions</button>
       </div>
+      <p class="guide">
+        <span class="success"><strong>Original</strong> shows the share of puzzles solved. <strong>Joint</strong> shows the share of pairs solved under both sets of controls.</span>
+        <span class="wins"><strong>Replay</strong> and <strong>Revised</strong> count wins under the new limit using the original and revised plans.</span>
+        <span class="revisions"><strong>Retention</strong> counts wins kept when replay succeeds. <strong>Repair</strong> counts wins recovered when replay fails.</span>
+      </p>
       <div class="scores">
-        <table data-columns="success">
+        <table>
           <caption id="sample" aria-live="polite"></caption>
           <thead>
             <tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">Joint</th><th scope="col">Replay</th><th scope="col">Revised</th><th scope="col">Retention</th><th scope="col">Repair</th></tr>
@@ -115,11 +121,12 @@
           <tbody></tbody>
         </table>
       </div>
+      <p id="takeaway" aria-live="polite"></p>
       <details>
         <summary>How we score the plans</summary>
-        <p>Six vision-language agents get the same image, instructions and JSON schema. After a win, each gets one chance to keep or revise its plan under the new limit. We use medium reasoning and an 8,192-token output limit.</p>
-        <p><strong>Original</strong> measures the share of puzzles solved. <strong>Joint</strong> measures the share of pairs solved under both sets of controls. <strong>Replay</strong> and <strong>Revised</strong> count wins under the new limit using the original and revised plans.</p>
-        <p>Among returned revisions, <strong>Retention</strong> measures wins kept after a successful replay. <strong>Repair</strong> measures wins recovered after a failed replay.</p>
+        <p>All six agents receive the same image, instructions and JSON schema. After a win, each gets one chance to keep or revise its plan under the new limit. We use medium reasoning and an 8,192-token output limit.</p>
+        <p>Missing plans earn no credit for original or joint success. Retention and repair use only returned revisions. N/A means there were no eligible trials.</p>
+        <p>The table includes all six agents. We pool the five complete runs for analysis because Neon reached the token limit without returning a plan on 282 puzzles and 24 revisions.</p>
       </details>
     </section>
 

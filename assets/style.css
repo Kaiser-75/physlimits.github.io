@@ -206,6 +206,9 @@ video {
 
 .heading { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
 select { padding: 7px 10px 7px 14px; }
+.guide { font-size: .95em; }
+.guide span { display: block; }
+#takeaway { margin: 18px 0 10px; }
 .scores {
   overflow-x: auto;
   margin: 20px 0 11px;
@@ -260,12 +263,15 @@ footer a:hover { text-decoration: underline; }
 #metrics { display: none; }
 
 @media (max-width: 710px) {
-  #metrics { display: flex; margin-top: 15px; gap: 6px; }
+  #metrics { display: flex; margin-bottom: 12px; gap: 6px; }
   #metrics button { font-size: 14px; padding: 7px 12px; }
   .scores { margin-top: 15px; }
-  table[data-columns="success"] tr > :nth-child(n+4),
-  table[data-columns="wins"] tr > :is(:nth-child(2), :nth-child(3), :nth-child(n+6)),
-  table[data-columns="revisions"] tr > :nth-child(n+2):nth-child(-n+5) { display: none; }
+  #results[data-columns="success"] .guide span:not(.success),
+  #results[data-columns="wins"] .guide span:not(.wins),
+  #results[data-columns="revisions"] .guide span:not(.revisions),
+  #results[data-columns="success"] tr > :nth-child(n+4),
+  #results[data-columns="wins"] tr > :is(:nth-child(2), :nth-child(3), :nth-child(n+6)),
+  #results[data-columns="revisions"] tr > :nth-child(n+2):nth-child(-n+5) { display: none; }
   tr > :first-child { width: 40%; }
   tr > :not(:first-child) { width: 30%; }
 }
