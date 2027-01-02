@@ -7,7 +7,7 @@ if (pendingLink) {
 
 const clips = {
   overview: document.querySelector("#description").textContent,
-  "01_order": "The simulator makes both models wait two seconds between removals. Neon keeps the same order and the ball gets stuck. Sol removes block 2 first and the ball falls.",
+  "01_order": "The simulator makes both agents wait two seconds between removals. Neon keeps the same order and the ball gets stuck. Sol removes block 2 first and the ball falls.",
   "07_motor": "At half power, the green arm falls short of the blue target. Astra starts the second motor one step later and the arm reaches it.",
   "04_launch": "The simulator rounds each tool position to the nearest grid point. Astra moves the tool and both balls miss. The original placement still sends a ball into the green goal.",
   "02_bar": "With a smaller red ball, Sol’s placement tips the bar away from the wall. Astra drops the ball on the other side and the bar touches the wall.",
@@ -25,9 +25,9 @@ const studies = {
   },
   "revision-failures": {
     "title": "Figure 5. Four ways a revision can fail.",
-    "caption": "From left to right, the model repeats a failed action, moves the ball in the wrong direction, places a tool inside a wall, or changes a plan that still works.",
+    "caption": "From left to right, the agent repeats a failed action, moves the ball in the wrong direction, places a tool inside a wall, or changes a plan that still works.",
     "alt": "Four simulated puzzles show how timing, direction, placement and unnecessary changes can cost a win.",
-    "text": "A new command can produce the same action. For example, two different ball sizes both shrink to the same radius when they exceed the new limit. Of 211 revisions that repeated a failed action, 190 used different commands.",
+    "text": "In the first example, Neon adds a two-second wait between removals. The controller already enforces that wait, so the ball follows the same path. Sol reverses the order and frees the ball.",
     "width": 2250,
     "height": 753
   },
@@ -73,6 +73,9 @@ function showClip(name, play) {
 }
 
 choose(document.querySelector("#clips"), button => showClip(button.dataset.clip, true))
+document.querySelector("#motor-example").addEventListener("click", () => {
+  document.querySelector('[data-clip="07_motor"]').click()
+})
 if (mobile.matches) showClip("overview", false)
 mobile.addEventListener("change", () => {
   if (document.querySelector("#clips [aria-pressed=true]").dataset.clip === "overview") {
